@@ -1,7 +1,7 @@
 # arqbeam-requestsio
 An Apache Beam sink for arqbeam-app using requests http.
 
-This implementation uses carlmjohnson/requests to send a POST message to http api.
+This implementation uses gophertools/requests to send a POST message to http api.
 
 TL;DR
 
