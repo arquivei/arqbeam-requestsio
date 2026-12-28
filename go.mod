@@ -6,7 +6,7 @@ toolchain go1.27.5
 
 require (
 	github.com/apache/beam/sdks/v2 v2.79.0
-	github.com/carlmjohnson/requests v0.26.3
+	github.com/carlmjohnson/requests/v2 v2.26.0
 )
 
 require (
