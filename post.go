@@ -7,7 +7,7 @@ import (
 	"github.com/apache/beam/sdks/v2/go/pkg/beam"
 	"github.com/apache/beam/sdks/v2/go/pkg/beam/log"
 	"github.com/apache/beam/sdks/v2/go/pkg/beam/register"
-	"github.com/carlmjohnson/requests"
+	"github.com/gophertools/requests/v2"
 )
 
 func init() {
@@ -33,10 +33,13 @@ type RequestsIO struct {
 
 func (fn *RequestsIO) ProcessElement(ctx context.Context, value any) []byte {
 	var stationResp bytes.Buffer
+	// BodyJSON uses encoding/json/v2 since requests v2, which changes the payload
+	// (e.g. nil slices become [] instead of null). Keep the v1 encoding.
 	err := requests.
 		URL(fn.URL).
-		BodyJSON(value).
-		ToBytesBuffer(&stationResp).
+		BodySerializer(requests.JSONV1Serializer, value).
+		ContentType("application/json").
+		ToWriter(&stationResp).
 		Fetch(ctx)
 
 	if err != nil {
